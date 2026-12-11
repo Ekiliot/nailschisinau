@@ -8,9 +8,9 @@ import {
   CalendarCheck,
   MessageCircle,
   ShieldCheck,
-  Sparkles,
   Star,
 } from "lucide-react";
+import { AuraLogo } from "./AuraLogo";
 import {
   buildWhatsAppUrl,
   CONTACT,
@@ -129,16 +129,11 @@ export function AuraNailsPage() {
       >
         <div className="flex items-center gap-3">
           <motion.span
-            animate={{ rotate: [0, 14, -8, 0], scale: [1, 1.12, 1] }}
-            transition={{
-              duration: 5,
-              repeat: Infinity,
-              repeatDelay: 2.5,
-              ease: "easeInOut",
-            }}
+            whileHover={{ rotate: 8, scale: 1.06 }}
+            transition={{ type: "spring", stiffness: 360, damping: 22 }}
             className="inline-flex"
           >
-            <Sparkles className="h-4 w-4 text-[#D6B2A0]" />
+            <AuraLogo className="h-8 w-8" />
           </motion.span>
           <span className="font-serif text-[20px] font-medium tracking-[-0.01em] text-[#1C1917]">
             Aura Nails
@@ -177,19 +172,8 @@ export function AuraNailsPage() {
           transition={{ duration: 0.4, ease: "easeOut" }}
           className="flex items-center justify-between px-5 pt-4 lg:hidden"
         >
-          <div className="flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-[0.14em] text-[#78716C]">
-            <motion.span
-              animate={{ rotate: [0, 14, -8, 0], scale: [1, 1.12, 1] }}
-              transition={{
-                duration: 5,
-                repeat: Infinity,
-                repeatDelay: 2.5,
-                ease: "easeInOut",
-              }}
-              className="inline-flex"
-            >
-              <Sparkles className="h-3.5 w-3.5 text-[#D6B2A0]" />
-            </motion.span>
+          <div className="flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.14em] text-[#78716C]">
+            <AuraLogo className="h-7 w-7" />
             <span>{t.extra.cityTag}</span>
           </div>
 
