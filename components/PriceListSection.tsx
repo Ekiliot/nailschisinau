@@ -5,12 +5,15 @@ import { motion, AnimatePresence } from "framer-motion";
 import { ArrowUpRight, Clock } from "lucide-react";
 import {
   buildWhatsAppUrl,
+  Language,
   ServiceCategoryKey,
   TranslationContent,
 } from "@/data/translations";
+import { SwapBlock, SwapText } from "./Swap";
 
 interface PriceListSectionProps {
   pricing: TranslationContent["pricing"];
+  lang: Language;
 }
 
 const listVariants = {
@@ -41,7 +44,7 @@ const cardVariants = {
   },
 };
 
-export function PriceListSection({ pricing }: PriceListSectionProps) {
+export function PriceListSection({ pricing, lang }: PriceListSectionProps) {
   const [activeTab, setActiveTab] = useState<ServiceCategoryKey>("manicure");
   const currentServices = pricing.services[activeTab];
 
@@ -55,7 +58,7 @@ export function PriceListSection({ pricing }: PriceListSectionProps) {
       className="mt-8 lg:mt-0 lg:rounded-[32px] lg:border lg:border-[#EAE6DF] lg:bg-[#FAF9F6] lg:p-7 lg:shadow-[0_20px_60px_-34px_rgba(28,25,23,0.12)]"
     >
       <div className="mb-4 px-1 lg:mb-6 lg:flex lg:items-end lg:justify-between lg:gap-6 lg:px-0">
-        <div>
+        <SwapBlock swapKey={lang}>
           <h2
             id="pricing-heading"
             className="font-serif text-[26px] font-medium leading-tight tracking-[-0.01em] text-[#1C1917] lg:text-[32px]"
@@ -65,7 +68,7 @@ export function PriceListSection({ pricing }: PriceListSectionProps) {
           <p className="mt-1 text-[13px] text-[#78716C] lg:text-[13.5px]">
             {pricing.sectionSubtitle}
           </p>
-        </div>
+        </SwapBlock>
 
         {/* Category Tabs */}
         <div
@@ -95,7 +98,7 @@ export function PriceListSection({ pricing }: PriceListSectionProps) {
                     className="absolute inset-0 -z-10 rounded-xl bg-[#FAF9F6] shadow-[0_1px_3px_rgba(28,25,23,0.06)] ring-1 ring-[#EAE6DF]"
                   />
                 )}
-                {tab.label}
+                <SwapText swapKey={`${tab.key}-${lang}`}>{tab.label}</SwapText>
               </motion.button>
             );
           })}
@@ -130,7 +133,10 @@ export function PriceListSection({ pricing }: PriceListSectionProps) {
                   className="group flex flex-col justify-between rounded-2xl border border-[#EAE6DF] bg-white px-4 py-3.5 transition-[border-color,box-shadow] duration-200 hover:border-[#D6B2A0] hover:shadow-[0_12px_28px_-16px_rgba(28,25,23,0.2)] lg:p-4.5"
                 >
                   <div className="flex items-start justify-between gap-3">
-                    <div className="min-w-0 flex-1">
+                    <SwapBlock
+                      swapKey={`${service.id}-${lang}`}
+                      className="min-w-0 flex-1"
+                    >
                       <h3 className="text-[14.5px] font-medium leading-snug text-[#1C1917] lg:text-[15px]">
                         {service.name}
                       </h3>
@@ -139,7 +145,7 @@ export function PriceListSection({ pricing }: PriceListSectionProps) {
                           {service.description}
                         </p>
                       )}
-                    </div>
+                    </SwapBlock>
 
                     <div className="shrink-0 text-right">
                       <span className="inline-block rounded-full bg-[#FAF9F6] px-2.5 py-1 text-[13px] font-semibold tracking-[-0.01em] text-[#1C1917] ring-1 ring-[#EAE6DF] transition-colors duration-200 group-hover:bg-[#D6B2A0]/15 group-hover:ring-[#D6B2A0]/50">
@@ -151,10 +157,14 @@ export function PriceListSection({ pricing }: PriceListSectionProps) {
                   <div className="mt-3 flex items-center justify-between border-t border-[#EAE6DF]/60 pt-2.5 text-[12px] text-[#78716C]">
                     <span className="inline-flex items-center gap-1">
                       <Clock className="h-3.5 w-3.5 text-[#D6B2A0] transition-transform duration-300 group-hover:rotate-12" />
-                      {service.duration}
+                      <SwapText swapKey={`${service.id}-dur-${lang}`}>
+                        {service.duration}
+                      </SwapText>
                     </span>
                     <span className="inline-flex items-center gap-0.5 font-medium text-[#1C1917]/70 opacity-80 transition-all duration-200 group-hover:text-[#1C1917] group-hover:opacity-100">
-                      {pricing.tapHint}
+                      <SwapText swapKey={`hint-${lang}`}>
+                        {pricing.tapHint}
+                      </SwapText>
                       <ArrowUpRight className="h-3.5 w-3.5 text-[#D6B2A0] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                     </span>
                   </div>

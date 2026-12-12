@@ -21,6 +21,7 @@ import { PriceListSection } from "./PriceListSection";
 import { GallerySection } from "./GallerySection";
 import { LocationSection } from "./LocationSection";
 import { ReviewsSection, StepsSection } from "./ExtrasSections";
+import { SwapBlock, SwapText } from "./Swap";
 
 const heroContainerVariants = {
   hidden: { opacity: 0 },
@@ -139,9 +140,12 @@ export function AuraNailsPage() {
             Aura Nails
           </span>
           <span className="h-3.5 w-px bg-[#EAE6DF]" />
-          <span className="text-[12px] uppercase tracking-[0.06em] text-[#78716C]">
+          <SwapText
+            swapKey={lang}
+            className="text-[12px] uppercase tracking-[0.06em] text-[#78716C]"
+          >
             {t.extra.cityTag}
-          </span>
+          </SwapText>
         </div>
 
         <div className="flex items-center gap-3">
@@ -158,7 +162,7 @@ export function AuraNailsPage() {
             whileTap={{ scale: 0.97 }}
             className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full bg-[#1C1917] px-5 text-[12.5px] font-medium text-white transition-colors hover:bg-[#2E2A27]"
           >
-            <span>{t.quickActions.whatsapp}</span>
+            <SwapText swapKey={lang}>{t.quickActions.whatsapp}</SwapText>
             <ArrowRight className="h-3.5 w-3.5 text-[#D6B2A0]" />
           </motion.a>
         </div>
@@ -174,7 +178,7 @@ export function AuraNailsPage() {
         >
           <div className="flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.14em] text-[#78716C]">
             <AuraLogo className="h-7 w-7" />
-            <span>{t.extra.cityTag}</span>
+            <SwapText swapKey={lang}>{t.extra.cityTag}</SwapText>
           </div>
 
           <LanguageToggle
@@ -251,15 +255,8 @@ export function AuraNailsPage() {
                 {t.hero.name}
               </motion.p>
 
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={lang}
-                  initial={{ opacity: 0, y: 4 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -4 }}
-                  transition={{ duration: 0.22, ease: "easeOut" }}
-                  className="flex flex-col items-center"
-                >
+              <SwapBlock swapKey={lang} className="w-full">
+                <div className="flex flex-col items-center">
                   <p className="mt-1.5 text-[13.5px] font-normal text-[#78716C]">
                     {t.hero.subtitle}
                   </p>
@@ -273,8 +270,8 @@ export function AuraNailsPage() {
                   <p className="mt-3.5 max-w-[320px] text-[13px] leading-relaxed text-[#78716C]">
                     {t.hero.bio}
                   </p>
-                </motion.div>
-              </AnimatePresence>
+                </div>
+              </SwapBlock>
             </motion.section>
 
             {/* Quick actions: full-width WhatsApp + compact Instagram on mobile */}
@@ -295,7 +292,7 @@ export function AuraNailsPage() {
                 className="group flex min-h-[52px] items-center justify-center gap-2 rounded-2xl bg-[#1C1917] px-4 text-[13.5px] font-medium text-white shadow-[0_10px_24px_-12px_rgba(28,25,23,0.45)] transition-colors duration-200 hover:bg-[#2C2825]"
               >
                 <MessageCircle className="h-4 w-4 shrink-0 text-[#D6B2A0] transition-transform duration-200 group-hover:-rotate-6 group-hover:scale-110" />
-                <span>{t.quickActions.whatsapp}</span>
+                <SwapText swapKey={lang}>{t.quickActions.whatsapp}</SwapText>
               </motion.a>
 
               <motion.a
@@ -339,47 +336,39 @@ export function AuraNailsPage() {
             transition={{ duration: 0.5, ease: "easeOut" }}
             className="mb-7 hidden px-2 pt-2 lg:block"
           >
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={lang}
-                initial={{ opacity: 0, y: 6 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -6 }}
-                transition={{ duration: 0.22 }}
+            <SwapBlock swapKey={lang}>
+              <p className="text-[12px] font-medium uppercase tracking-[0.22em] text-[#D6B2A0]">
+                {t.extra.heroKicker}
+              </p>
+              <p
+                aria-hidden="true"
+                className="mt-2 font-serif text-[76px] font-medium leading-[0.95] tracking-[-0.025em] text-[#1C1917] xl:text-[88px]"
               >
-                <p className="text-[12px] font-medium uppercase tracking-[0.22em] text-[#D6B2A0]">
-                  {t.extra.heroKicker}
-                </p>
-                <p
-                  aria-hidden="true"
-                  className="mt-2 font-serif text-[76px] font-medium leading-[0.95] tracking-[-0.025em] text-[#1C1917] xl:text-[88px]"
-                >
-                  Aura <span className="italic text-[#D6B2A0]">Nails</span>
-                </p>
-                <p className="mt-5 max-w-[520px] text-[15px] leading-relaxed text-[#78716C]">
-                  {t.extra.heroLead}
-                </p>
-                <dl className="mt-6 flex gap-8">
-                  {t.extra.stats.map((s) => (
-                    <div key={s.label}>
-                      <dt className="font-serif text-[30px] font-medium leading-none text-[#1C1917]">
-                        {s.value}
-                      </dt>
-                      <dd className="mt-1 text-[12px] text-[#78716C]">
-                        {s.label}
-                      </dd>
-                    </div>
-                  ))}
-                </dl>
-              </motion.div>
-            </AnimatePresence>
+                Aura <span className="italic text-[#D6B2A0]">Nails</span>
+              </p>
+              <p className="mt-5 max-w-[520px] text-[15px] leading-relaxed text-[#78716C]">
+                {t.extra.heroLead}
+              </p>
+              <dl className="mt-6 flex gap-8">
+                {t.extra.stats.map((s) => (
+                  <div key={s.label}>
+                    <dt className="font-serif text-[30px] font-medium leading-none text-[#1C1917]">
+                      {s.value}
+                    </dt>
+                    <dd className="mt-1 text-[12px] text-[#78716C]">
+                      {s.label}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </SwapBlock>
           </motion.section>
 
-          <PriceListSection pricing={t.pricing} />
-          <GallerySection gallery={t.gallery} />
-          <StepsSection extra={t.extra} />
-          <ReviewsSection extra={t.extra} />
-          <LocationSection location={t.location} />
+          <PriceListSection pricing={t.pricing} lang={lang} />
+          <GallerySection gallery={t.gallery} lang={lang} />
+          <StepsSection extra={t.extra} lang={lang} />
+          <ReviewsSection extra={t.extra} lang={lang} />
+          <LocationSection location={t.location} lang={lang} />
         </main>
 
         {/* Footer spans the full grid width on desktop */}
@@ -390,9 +379,11 @@ export function AuraNailsPage() {
           transition={{ duration: 0.5 }}
           className="px-5 pb-28 text-center lg:col-span-12 lg:pb-16 lg:pt-4"
         >
-          <p className="text-[11.5px] leading-relaxed text-[#78716C]/85 lg:text-[12px]">
-            {t.footer.note}
-          </p>
+          <SwapBlock swapKey={lang}>
+            <p className="text-[11.5px] leading-relaxed text-[#78716C]/85 lg:text-[12px]">
+              {t.footer.note}
+            </p>
+          </SwapBlock>
         </motion.footer>
 
         {/* Mobile sticky CTA with solid backing, appears after scrolling past hero */}
@@ -414,7 +405,9 @@ export function AuraNailsPage() {
               >
                 <SheenOverlay />
                 <CalendarCheck className="relative h-4 w-4 text-[#D6B2A0]" />
-                <span className="relative">{t.stickyCta.label}</span>
+                <SwapText swapKey={lang} className="relative">
+                  {t.stickyCta.label}
+                </SwapText>
                 <ArrowRight className="relative h-4 w-4 text-[#D6B2A0]/80 transition-transform duration-200 group-hover:translate-x-1" />
               </motion.a>
             </motion.div>
@@ -439,7 +432,9 @@ export function AuraNailsPage() {
           >
             <SheenOverlay via="via-white/10" />
             <CalendarCheck className="relative h-4 w-4 text-[#D6B2A0] transition-transform duration-200 group-hover:scale-110" />
-            <span className="relative">{t.stickyCta.label}</span>
+            <SwapText swapKey={lang} className="relative">
+              {t.stickyCta.label}
+            </SwapText>
             <ArrowRight className="relative h-4 w-4 text-[#D6B2A0]/80 transition-transform duration-200 group-hover:translate-x-1" />
           </motion.a>
         )}

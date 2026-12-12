@@ -11,10 +11,16 @@ import {
   X,
   ZoomIn,
 } from "lucide-react";
-import { buildWhatsAppUrl, TranslationContent } from "@/data/translations";
+import {
+  buildWhatsAppUrl,
+  Language,
+  TranslationContent,
+} from "@/data/translations";
+import { SwapBlock } from "./Swap";
 
 interface GallerySectionProps {
   gallery: TranslationContent["gallery"];
+  lang: Language;
 }
 
 const slideVariants = {
@@ -51,7 +57,7 @@ const desktopCardClasses = [
   "lg:col-span-4 lg:row-span-1 lg:aspect-auto lg:h-full",
 ];
 
-export function GallerySection({ gallery }: GallerySectionProps) {
+export function GallerySection({ gallery, lang }: GallerySectionProps) {
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
   const [direction, setDirection] = useState(0);
 
@@ -119,7 +125,7 @@ export function GallerySection({ gallery }: GallerySectionProps) {
       className="mt-9 lg:mt-7 lg:rounded-[32px] lg:border lg:border-[#EAE6DF] lg:bg-[#FAF9F6] lg:p-7 lg:shadow-[0_20px_60px_-34px_rgba(28,25,23,0.12)]"
     >
       <div className="mb-4 px-1 lg:mb-6 lg:flex lg:items-end lg:justify-between lg:px-0">
-        <div>
+        <SwapBlock swapKey={lang}>
           <h2
             id="gallery-heading"
             className="font-serif text-[26px] font-medium leading-tight tracking-[-0.01em] text-[#1C1917] lg:text-[32px]"
@@ -129,7 +135,7 @@ export function GallerySection({ gallery }: GallerySectionProps) {
           <p className="mt-1 text-[13px] text-[#78716C] lg:text-[13.5px]">
             {gallery.sectionSubtitle}
           </p>
-        </div>
+        </SwapBlock>
         <span className="hidden font-serif text-[13px] italic tracking-[0.04em] text-[#78716C] lg:inline-block">
           01 — 0{gallery.items.length} Lookbook
         </span>
